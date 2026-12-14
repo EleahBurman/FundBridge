@@ -51,6 +51,8 @@ export default function SponsorshipBoard({ pageSize = 12 }) {
   const [location, setLocation] = useState("");
   const [minBudget, setMinBudget] = useState("");
   const [maxBudget, setMaxBudget] = useState("");
+  const [minAudienceSize, setMinAudienceSize] = useState("");
+  const [maxAudienceSize, setMaxAudienceSize] = useState("");
   const [sort, setSort] = useState("date");
 
   const [loading, setLoading] = useState(true);
@@ -70,6 +72,8 @@ export default function SponsorshipBoard({ pageSize = 12 }) {
           location,
           minBudget,
           maxBudget,
+          minAudienceSize,
+          maxAudienceSize,
           sort,
           page,
           limit: pageSize,
@@ -96,7 +100,18 @@ export default function SponsorshipBoard({ pageSize = 12 }) {
     return () => {
       active = false;
     };
-  }, [query, eventType, location, minBudget, maxBudget, sort, page, pageSize]);
+  }, [
+    query,
+    eventType,
+    location,
+    minBudget,
+    maxBudget,
+    minAudienceSize,
+    maxAudienceSize,
+    sort,
+    page,
+    pageSize,
+  ]);
 
   function handleSearch(event) {
     event.preventDefault();
@@ -122,6 +137,16 @@ export default function SponsorshipBoard({ pageSize = 12 }) {
   function handleMaxBudgetChange(event) {
     setPage(1);
     setMaxBudget(event.target.value);
+  }
+
+  function handleMinAudienceChange(event) {
+    setPage(1);
+    setMinAudienceSize(event.target.value);
+  }
+
+  function handleMaxAudienceChange(event) {
+    setPage(1);
+    setMaxAudienceSize(event.target.value);
   }
 
   function handleSortChange(event) {
@@ -215,6 +240,28 @@ export default function SponsorshipBoard({ pageSize = 12 }) {
             step="100"
             value={maxBudget}
             onChange={handleMaxBudgetChange}
+          />
+        </label>
+
+        <label className="sponsorship-board__field">
+          Min audience
+          <input
+            type="number"
+            min="0"
+            step="10"
+            value={minAudienceSize}
+            onChange={handleMinAudienceChange}
+          />
+        </label>
+
+        <label className="sponsorship-board__field">
+          Max audience
+          <input
+            type="number"
+            min="0"
+            step="10"
+            value={maxAudienceSize}
+            onChange={handleMaxAudienceChange}
           />
         </label>
 
