@@ -26,7 +26,7 @@ Sponsorship Board:
 
 ## Final project updates
 
-This iteration applies design, accessibility, and usability changes based on a usability study with three participants per team member.
+This iteration applies design, accessibility, and usability changes based on usability studies with three participants per team member.
 
 ### Design
 
